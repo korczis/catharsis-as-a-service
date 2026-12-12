@@ -60,6 +60,7 @@ prompts:
 # discards the conversation while the work continues; the end event writes a derived
 # continuation record when the task is still active.
 session:
+  retention_max_files: 500              # session records kept, oldest pruned first
   briefing_on_start: true
   briefing_budget_lines: 60              # cap on what the start event injects, per episode
   checkpoint_on_compact: true            # also the checkpoint the close records, for the
@@ -155,3 +156,8 @@ projections:
     target: CLAUDE.md
   - provider: gemini
     target: GEMINI.md
+
+# A candidate is a knowledge record the deriver wrote and nobody has judged.
+knowledge:
+  candidates_max_files: 40               # more candidates than this awaiting review is a WARN
+  candidate_max_age_minutes: 20160       # 14d: a candidate this old was ignored; doctor names it
