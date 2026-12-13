@@ -39,7 +39,7 @@ jobs:
     name: Majordomus supervision
     runs-on: ubuntu-latest
     env:
-      MAJORDOMUS_VERSION: v0.6.0
+      MAJORDOMUS_VERSION: v1.5.0
     steps:
       - uses: actions/checkout@v7
         with:
@@ -83,7 +83,7 @@ jobs:
     env:
       CAAS_REQUIRE_TOOLS: '1'
       GH_TOKEN: ${{ github.token }}
-      MAJORDOMUS_VERSION: v0.6.0
+      MAJORDOMUS_VERSION: v1.5.0
     steps:
       - uses: actions/checkout@v7
         with:
