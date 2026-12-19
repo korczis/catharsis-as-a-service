@@ -23,6 +23,20 @@
 {%- set milestones = record.milestones -%}
 {%- set repo = config.extra.repo_url -%}
 {%- set kinds = ["task", "checkpoint", "handover", "decision", "finish", "finding", "commit", "pipeline", "release"] -%}
+{#- The snapshot is a record of what was logged, so its link labels stay in the language they were
+    recorded in. Descriptive labels are localised here instead; identifier-only labels (commit SHAs,
+    file paths, release tags) match nothing and pass through unchanged. Longest prefix first. -#}
+{%- set link_labels = [
+  ["next green run ", ui.link_next_green_run ~ " "],
+  ["failed run ", ui.link_failed_run ~ " "],
+  ["green run ", ui.link_green_run ~ " "],
+  ["run ", ui.link_run ~ " "],
+  ["commit ", ui.link_commit ~ " "],
+  ["live site", ui.link_live_site],
+  ["task lifecycle", ui.link_task_lifecycle],
+  ["scope-integrity rule", ui.link_scope_rule],
+  ["verification-integrity rule", ui.link_verification_rule]
+] -%}
 <article class="hero" aria-labelledby="case-title">
   <div class="shell">
     {{ <library.breadcrumb label={trans(key="breadcrumb_label", lang=lang)} items={[
@@ -38,11 +52,13 @@
     {%- set seconds = milestones.first_commit_to_first_release_seconds %}
     {%- set supervised = milestones.majordomus_to_first_release_seconds %}
     <dl class="case-metrics" id="metrics" aria-label="{{ ui.metrics_heading }}">
+      {#- The ADR proposal is recorded as a `decision` event, so the timeline chip counts it too;
+          the decisions metric adds it here to report the same partition. -#}
       {%- for metric in [
         ["tasks", ui.metric_tasks, counts.tasks],
         ["checkpoints", ui.metric_checkpoints, counts.checkpoints],
         ["handovers", ui.metric_handovers, counts.handovers],
-        ["decisions", ui.metric_decisions, counts.decisions],
+        ["decisions", ui.metric_decisions, counts.decisions + counts.adrs_proposed],
         ["findings", ui.metric_findings, counts.findings],
         ["commits", ui.metric_commits, counts.commits],
         ["pipelines", ui.metric_pipelines, counts.pipeline_runs],
@@ -52,8 +68,9 @@
       {%- endfor %}
       <div class="case-metric is-wide" data-metric="first-release" data-seconds="{{ seconds }}">
         <dt>{{ ui.metric_first_release }}</dt>
-        <dd>{{ (seconds / 60) | round(method="floor") }} min {{ seconds % 60 }} s
-          <small>{{ ui.metric_first_release_note }} {{ milestones.first_commit | date(format="%H:%M:%S") }} → {{ milestones.first_verified_release | date(format="%H:%M:%S") }} UTC · {{ ui.metric_supervised }} {{ (supervised / 60) | round(method="floor") }} min {{ supervised % 60 }} s</small>
+        {#- `| int` because round() yields a float in Tera, which would print "51.0 min". -#}
+        <dd>{{ (seconds / 60) | round(method="floor") | int }} min {{ seconds % 60 }} s
+          <small>{{ ui.metric_first_release_note }} {{ milestones.first_commit | date(format="%H:%M:%S") }} → {{ milestones.first_verified_release | date(format="%H:%M:%S") }} UTC · {{ ui.metric_supervised }} {{ (supervised / 60) | round(method="floor") | int }} min {{ supervised % 60 }} s</small>
         </dd>
       </div>
     </dl>
@@ -164,7 +181,10 @@
                   {%- endif %}
                   <ul class="case-links">
                     {%- for link in e.links %}
-                    <li><a href="{{ link.url }}" rel="noopener" data-event-link>{{ link.label }} <span aria-hidden="true">↗</span></a></li>
+                    {%- set_global link_label = link.label %}
+                    {%- set_global link_label_done = false %}
+                    {%- for pair in link_labels %}{% set head = pair[0] %}{% set swapped = link.label | replace(from=head, to=pair[1]) %}{% if not link_label_done and swapped != link.label %}{% set_global link_label = swapped %}{% set_global link_label_done = true %}{% endif %}{% endfor %}
+                    <li><a href="{{ link.url }}" rel="noopener" data-event-link>{{ link_label }} <span aria-hidden="true">↗</span></a></li>
                     {%- endfor %}
                     <li><a href="#event-{{ e.id }}" data-event-permalink>{{ ui.permalink }}</a></li>
                   </ul>
@@ -254,7 +274,10 @@
                 {%- endif %}{% endfor %}
                 {%- endfor %}
                 {%- for link in finding.links %}
-                <li><a href="{{ link.url }}" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span></a></li>
+                {%- set_global link_label = link.label %}
+                {%- set_global link_label_done = false %}
+                {%- for pair in link_labels %}{% set head = pair[0] %}{% set swapped = link.label | replace(from=head, to=pair[1]) %}{% if not link_label_done and swapped != link.label %}{% set_global link_label = swapped %}{% set_global link_label_done = true %}{% endif %}{% endfor %}
+                <li><a href="{{ link.url }}" rel="noopener">{{ link_label }} <span aria-hidden="true">↗</span></a></li>
                 {%- endfor %}
               </ul>
             </article>

@@ -58,7 +58,7 @@ what = "Co dělá"
 why = "Proč"
 example = "Zaznamenaný příklad"
 timeline_heading = "Časová osa"
-timeline_intro = "Všechny zaznamenané události od nejstarší: úlohy Majordomu, checkpointy, handovery, rozhodnutí a dokončení, nálezy z nich odvozené, commity, běhy pipeline a vydání. Po rozbalení události uvidíte podrobnosti a odkazy. Filtry se ukládají do adresy, takže filtrovaný pohled lze uložit do záložek."
+timeline_intro = "Všechny události zaznamenané do snímku výše, od nejstarší: úlohy Majordomu, checkpointy, handovery, rozhodnutí a dokončení, nálezy z nich odvozené, commity, běhy pipeline a vydání. Po rozbalení události uvidíte podrobnosti a odkazy. Filtry se ukládají do adresy, takže filtrovaný pohled lze uložit do záložek."
 filter_label = "Filtrovat podle druhu"
 filter_all = "Vše"
 search_label = "Hledat"
@@ -68,6 +68,16 @@ events_label = "událostí"
 no_results = "Těmto filtrům neodpovídá žádná událost."
 permalink = "Odkaz na tuto událost"
 record_language_note = "Původní záznam je v angličtině."
+# Popisky odkazů jsou ve snímku zaznamenané anglicky; šablona ty popisné překládá.
+link_commit = "commit"
+link_run = "běh"
+link_green_run = "zelený běh"
+link_failed_run = "neúspěšný běh"
+link_next_green_run = "další zelený běh"
+link_live_site = "živý web"
+link_task_lifecycle = "životní cyklus úlohy"
+link_scope_rule = "pravidlo scope-integrity"
+link_verification_rule = "pravidlo verification-integrity"
 kind_task = "Úloha"
 kind_checkpoint = "Checkpoint"
 kind_handover = "Handover"
@@ -377,7 +387,7 @@ Majordomus dovoluje jednu aktivní úlohu na checkout. <a href="#lifecycle">Diag
 
 **Práce a kontrola.** [`majordomus check`](../commands/#majordomus-check) nic nezapisuje: ohlásí, zda je aktivní úloha v souladu s politikou, svým rozsahem a zaznamenaným stavem. [`majordomus watch`](../commands/#majordomus-watch) hlásí odchylky mezi úlohou, jejím rozsahem, politikou a vygenerovanými instrukčními soubory. Společně zachytily dva problémy s rozsahem ještě před prvním pushem (viz <a href="#findings">co dozor zachytil</a>).
 
-**Checkpoint.** [`majordomus checkpoint`](../commands/#majordomus-checkpoint) zaznamená krátkou poznámku o průběhu, kterou politika omezuje na 40 řádků. Zaznamenalo se sedm checkpointů. Čtyři napsal agent; například <a href="#event-checkpoint-20260914t104327z">checkpoint v 10:43:27</a> vznikl hned po prvním pushi, zatímco běžela pipeline. Dva byly odvozeny z Gitu bez jakéhokoli psaného textu a uvádějí jen, kolik souborů se od začátku úlohy změnilo: 65 ve 12:16:46 a 144 ve 12:52:41. Poslední patří úloze, která byla na konci snímku stále aktivní.
+**Checkpoint.** [`majordomus checkpoint`](../commands/#majordomus-checkpoint) zaznamená krátkou poznámku o průběhu, kterou politika omezuje na 40 řádků. Zaznamenalo se deset checkpointů. Čtyři napsal agent; například <a href="#event-checkpoint-20260914t104327z">checkpoint v 10:43:27</a> vznikl hned po prvním pushi, zatímco běžela pipeline. Dva byly odvozeny z Gitu bez jakéhokoli psaného textu a uvádějí jen, kolik souborů se od začátku úlohy změnilo: 65 ve 12:16:46 a 144 ve 12:52:41. Poslední čtyři patří úloze, která byla na konci snímku stále aktivní, a soubor s poznámkou k nim uchován není.
 
 **Zaznamenat rozhodnutí.** [`majordomus decision`](../commands/#majordomus-decision) přidá datovaný záznam s odůvodněním, odmítnutými alternativami a doklady. Zaznamenala se čtyři rozhodnutí; najdete je v oddílu o rozhodnutích a ADR.
 
@@ -460,15 +470,15 @@ Takové uspořádání odhaluje limit. Majordomus vymezuje práci po úlohách a
 Vše v tomto oddílu je odkazované a <a href="#timeline">časovou osu</a> lze vyfiltrovat jen na commity, běhy pipeline nebo vydání.
 
 - **Commity.** Každý předmět commitu je Conventional Commit. První, plakát, nese čas 09:54:05 UTC, sekundu před vytvořením repozitáře na GitHubu; web následoval v 10:42:45.
-- **Běhy pipeline.** První běh Pages začal v 10:43:02 a skončil v 10:45:45 se sedmi joby, které všechny prošly. Pozdější běhy narostly na deset jobů, jak do CI přibyly testy v Pythonu, job pro Rust a kontrola v Crossrefu. Dva z prvních sedmi běhů selhaly a obě selhání jsou uvedena i s tím, co následovalo.
-- **Vydání.** Vydání v0.1.0 bylo publikováno v 10:45:42 po ověření živého webu: 51 minut 37 sekund po prvním commitu a 19 minut 19 sekund po inicializaci Majordomu. Vydání v0.2.0 až v0.5.0 následovala do 13:07:10, každé vytvořené jobem Release v běhu, jehož ověření produkce prošlo.
+- **Běhy pipeline.** První běh Pages začal v 10:43:02 a skončil v 10:45:45 se sedmi joby, které všechny prošly. Pozdější běhy narostly na deset jobů, jak do CI přibyly testy v Pythonu, job pro Rust a kontrola v Crossrefu. Dva ze šestnácti běhů ve snímku selhaly a obě selhání jsou uvedena i s tím, co následovalo.
+- **Vydání.** Vydání v0.1.0 bylo publikováno v 10:45:42 po ověření živého webu: 51 minut 37 sekund po prvním commitu a 19 minut 19 sekund po inicializaci Majordomu. Vydání v0.2.0 až v0.12.0 následovala do 17:35:47, každé vytvořené jobem Release v běhu, jehož ověření produkce prošlo.
 - **Dokončené úlohy.** Obě dokončené úlohy mají v ledgeru uložený ověřovací příkaz, návratový kód 0 a dobu běhu.
 
 Dvě smyčky lze změřit přímo. Od commitu webu k publikovanému v0.1.0 uplynuly 2 minuty 57 sekund. Od startu běhu, který selhal na referencích, k publikovanému v0.3.0 uplynulo 7 minut 9 sekund. Primárními záznamy jsou [stránka vydání](https://github.com/korczis/catharsis-as-a-service/releases) a [běhy workflow Pages](https://github.com/korczis/catharsis-as-a-service/actions/workflows/pages.yml); tatáž data čte [`gh run list`](../commands/#gh-run-list).
 
 ## Co to stálo a co to nevyřešilo
 
-**Tření.** Tři ze šesti úloh skončily jako partial a restartovaly se kvůli tomu, jak byl zadaný jejich rozsah. Dva z těchto restartů proběhly během prvních čtrnácti minut dozoru. Rozsah je nutné psát jako výslovné cesty nejvyšší úrovně a rozrostlé zadání v této dodávce znamenalo úlohu uzavřít a otevřít novou, což odpovídá principu převzatého základu nárokovat cesty při startu úlohy místo tichého rozšiřování rozsahu. Samotné záznamy stály pozornost: sedm checkpointů, čtyři handovery a čtyři rozhodnutí mezi 10:26 a 13:08 UTC a k tomu úloha, která následovala. A protože smlouva o dokončení odmítá výsledek completed bez úspěšného ověřovacího příkazu, nešlo úlohu uzavřít jako dokončenou dřív, než pipeline nasadila a živý web odpověděl.
+**Tření.** Tři ze šesti úloh skončily jako partial a restartovaly se kvůli tomu, jak byl zadaný jejich rozsah. Dva z těchto restartů proběhly během prvních čtrnácti minut dozoru. Rozsah je nutné psát jako výslovné cesty nejvyšší úrovně a rozrostlé zadání v této dodávce znamenalo úlohu uzavřít a otevřít novou, což odpovídá principu převzatého základu nárokovat cesty při startu úlohy místo tichého rozšiřování rozsahu. Samotné záznamy stály pozornost: šest checkpointů, čtyři handovery a čtyři rozhodnutí mezi 10:26 a 13:08 UTC a k tomu čtyři checkpointy úlohy, která následovala. A protože smlouva o dokončení odmítá výsledek completed bez úspěšného ověřovacího příkazu, nešlo úlohu uzavřít jako dokončenou dřív, než pipeline nasadila a živý web odpověděl.
 
 **Co Majordomus nekontroloval.**
 

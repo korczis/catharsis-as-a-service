@@ -49,6 +49,10 @@ cs = "hledat/"
 en = "case-study/"
 cs = "pripadova-studie/"
 
+[[extra.localized_paths]]
+en = "author/"
+cs = "autor/"
+
 [[extra.nav]]
 key = "nav_experience"
 anchor = "experience"
@@ -298,6 +302,7 @@ faq_full_answer = "Full answer"
 faq_related = "Related questions"
 faq_all = "All questions"
 faq_groups = "Question groups"
+nav_author = "Author"
 
 
 # The audience lens: ?view= selects one, data/audiences.toml defines them.
@@ -555,3 +560,4 @@ audiences_heading = "Na různé otázky."
 audiences_intro = "Táž tvrzení, modely a zdroje slouží každému čtenáři. S vybraným pohledem se mění jen to, kolik se z aparátu kolem nich rozbalí: předpoklady, populace, rovnice, implementace nebo to, co signály nerozhodnou."
 audiences_start = "Začít tady"
 audiences_same = "Před žádným pohledem se nic neskrývá a žádný pohled nemá vlastní fakta. Co platí v jednom, platí ve všech; pohled rozhoduje jen o tom, kolik z podkladu je vidět naráz."
+nav_author = "O autorovi"

@@ -26,9 +26,11 @@
 
 {% component artifact.hero(a: map, lang: string) %}
 {%- set d = a.extra.diagnostic -%}
-{%- set s800 = resize_image(path=a.extra.poster, width=800, op="fit_width", format="webp", quality=86) -%}
-{%- set s1200 = resize_image(path=a.extra.poster, width=1200, op="fit_width", format="webp", quality=86) -%}
-{%- set s1800 = resize_image(path=a.extra.poster, width=1800, op="fit_width", format="webp", quality=88) -%}
+{#- The 1200w candidate is the LCP resource on the landing and artifact pages. Quality 86 put it at
+    315 KB (0.146 B/px); 75 measures 213 KB on the same source with no visible loss on a poster. -#}
+{%- set s800 = resize_image(path=a.extra.poster, width=800, op="fit_width", format="webp", quality=75) -%}
+{%- set s1200 = resize_image(path=a.extra.poster, width=1200, op="fit_width", format="webp", quality=75) -%}
+{%- set s1800 = resize_image(path=a.extra.poster, width=1800, op="fit_width", format="webp", quality=78) -%}
 <section id="experience" class="hero" data-pointer-light aria-labelledby="hero-title">
   {#- Mobile order: title, poster, telemetry. Desktop: copy on the left, poster spanning both rows. -#}
   <div class="shell grid gap-10 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-8">
@@ -165,9 +167,11 @@
 
 {% component artifact.poster(a: map, lang: string, idx: string = "04") %}
 {%- set meta = get_image_metadata(path=a.extra.poster) -%}
-{%- set s800 = resize_image(path=a.extra.poster, width=800, op="fit_width", format="webp", quality=86) -%}
-{%- set s1200 = resize_image(path=a.extra.poster, width=1200, op="fit_width", format="webp", quality=86) -%}
-{%- set s1800 = resize_image(path=a.extra.poster, width=1800, op="fit_width", format="webp", quality=88) -%}
+{#- Same derivatives as artifact.hero: keep the qualities in step or one of the two blocks
+    silently reintroduces the 315 KB candidate. -#}
+{%- set s800 = resize_image(path=a.extra.poster, width=800, op="fit_width", format="webp", quality=75) -%}
+{%- set s1200 = resize_image(path=a.extra.poster, width=1200, op="fit_width", format="webp", quality=75) -%}
+{%- set s1800 = resize_image(path=a.extra.poster, width=1800, op="fit_width", format="webp", quality=78) -%}
 <section id="artifact" class="section" aria-labelledby="artifact-title">
   <div class="shell">
     {{ <artifact.section_head idx={idx} label={trans(key="nav_artifact", lang=lang)} id="artifact" /> }}
@@ -189,7 +193,9 @@
         </dl>
         <div class="mt-8 flex flex-wrap gap-3">
           <button type="button" class="btn-ghost" data-artwork-open data-requires-js>{{ trans(key="poster_open", lang=lang) }}</button>
-          <a class="btn-ghost" href="{{ get_url(path=a.extra.poster) }}" download>{{ trans(key="poster_download", lang=lang) }} <span aria-hidden="true">↓</span></a>
+          {#- The master is a 27 MB / 16 MB PNG; name its size in the label so a tap on a metered
+              connection is a decision, not a surprise. -#}
+          <a class="btn-ghost" href="{{ get_url(path=a.extra.poster) }}" download>{{ trans(key="poster_download", lang=lang) }} <span class="label">({{ meta.width }} × {{ meta.height }} px)</span> <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
@@ -252,7 +258,10 @@
 {% endcomponent artifact.archive %}
 
 {% component artifact.viewer(a: map, lang: string) %}
-{%- set big = resize_image(path=a.extra.poster, width=2400, op="fit_width", format="webp", quality=90) -%}
+{#- The lightbox box measures 358×537 CSS at 390 px/DPR 3 and 536×804 CSS at 1440 px/DPR 2, so ~1074
+    device px is the widest it can ever use; 1400 px keeps headroom while cutting 1.13 MB to ~290 KB.
+    The full-resolution master stays one click away via the download link in artifact.poster. -#}
+{%- set big = resize_image(path=a.extra.poster, width=1400, op="fit_width", format="webp", quality=78) -%}
 <div id="artwork-viewer" tabindex="-1" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ a.title }}"
   class="viewer fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8">
   <figure class="viewer-figure relative flex flex-col items-center gap-3">

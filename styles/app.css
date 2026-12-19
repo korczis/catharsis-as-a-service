@@ -246,8 +246,12 @@
   .btn-ghost {
     display: inline-flex;
     min-height: 2.75rem;
+    max-width: 100%;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
+    /* Labels such as a bare DOI are one unbreakable run wider than a 320px screen. */
+    overflow-wrap: anywhere;
     border: 1px solid var(--color-line);
     padding: 0.5rem 0.9rem;
     font-size: 0.6875rem;
@@ -749,6 +753,9 @@
     border: 1px solid var(--color-line);
     padding: 0.05rem 0.3rem;
     font-size: 0.85em;
+    /* Inline paths such as content/artifacts/<slug>/index.cs.md are one unbreakable
+       run wider than a 320px content box. */
+    overflow-wrap: anywhere;
   }
 
   .prose-page h3 {
@@ -1065,6 +1072,9 @@
 
   .command-list {
     display: grid;
+    /* Without an explicit track the single implicit column is floored at the widest
+       item's min-content width, which pushed the whole document to 487px on phones. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1px;
     margin-top: 1.25rem;
     border: 1px solid var(--color-line);
@@ -1091,6 +1101,8 @@
     margin-top: 0.6rem;
     font-size: 0.875rem;
     color: rgb(233 228 216 / 0.86);
+    /* verified_by / source tokens are single unbreakable runs wider than a phone. */
+    overflow-wrap: anywhere;
   }
 
   .command-anchor {
@@ -2578,6 +2590,10 @@
 
   .table-frame {
     border: 1px solid var(--color-line);
+    /* The wide ledger tables overflow this box even at desktop width; scroll them inside
+       the frame instead of letting them spill. The wrappers carry tabindex="0" so the
+       scroll is reachable from the keyboard. */
+    overflow-x: auto;
   }
 
   .ledger-table {
@@ -2892,6 +2908,9 @@
 
   .slider input[type='range'] {
     width: 100%;
+    /* The UA default box is 16px tall — below the 24px touch-target floor. The taller
+       box only grows the hit area; the painted track stays centred inside it. */
+    height: 1.5rem;
     margin-top: 0.75rem;
     accent-color: var(--color-blood);
   }
@@ -3400,5 +3419,79 @@
   .term-chips a:hover {
     border-color: var(--color-blood);
     color: var(--color-blood);
+  }
+}
+
+/* Forms: the bundled Flowbite/Tailwind-forms reset paints UNCHECKED controls solid white and the
+   CHECKED one currentColor (bone on this dark theme), which inverts the state, and it kills the
+   focus ring with `outline: 1px solid #0000` at `[type=checkbox]:focus` specificity. These rules
+   are deliberately unlayered so they win over the plugin's layered output regardless of order. */
+
+[type='checkbox'],
+[type='radio'] {
+  background-color: transparent;
+  border-color: var(--color-muted);
+}
+
+[type='checkbox']:checked,
+[type='radio']:checked,
+[type='checkbox']:checked:hover,
+[type='checkbox']:checked:focus,
+[type='radio']:checked:hover,
+[type='radio']:checked:focus {
+  /* Blood fill with the plugin's white tick/dot clears 3:1 (WCAG 1.4.11) and makes the
+     selected control the visually dominant one. */
+  background-color: var(--color-blood);
+  border-color: var(--color-blood);
+  color: var(--color-blood);
+}
+
+[type='checkbox']:focus-visible,
+[type='radio']:focus-visible {
+  outline: 2px solid var(--color-blood);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* In-page table of contents: scoped so the fixed header nav (same .nav-link class) is untouched. */
+
+.toc .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  font-size: 0.75rem;
+}
+
+/* Phones: raise the 10-11px chrome type to the 12px readability floor. Uppercase plus wide
+   letter-spacing makes those sizes harder still, and this scale carries real navigation
+   (breadcrumbs, filters) and study metadata, not just decoration. */
+
+@media (max-width: 48rem) {
+  .eyebrow,
+  .label,
+  .nav-link,
+  .locale-switcher a,
+  .btn-ghost,
+  .section-head,
+  .sequence li span:first-child,
+  .badge,
+  .metrics thead th,
+  .tag,
+  .evidence-grade,
+  .prose-page th,
+  .card-link,
+  .breadcrumb-link,
+  .breadcrumb-current,
+  .kind-label,
+  .level-badge,
+  .confidence-badge,
+  .status-badge,
+  .faq-group-link,
+  .ledger-table thead th,
+  .ledger-table td[data-label]::before,
+  .detector-output dt,
+  .screen-label,
+  .poster-series-label {
+    font-size: 0.75rem;
   }
 }

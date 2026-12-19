@@ -75,7 +75,12 @@
 <link rel="apple-touch-icon" href="{{ get_url(path='assets/apple-touch-icon.png') }}">
 <link rel="manifest" href="{{ get_url(path='site.webmanifest') }}">
 
+{#- All three families are used above the fold (Anton display, Barlow Condensed headings, JetBrains Mono
+    nav chrome). Without the preloads the latter two are only discovered once app.css has matched, which
+    starts them ~400 ms late and makes the navigation visibly swap face after FCP. -#}
 <link rel="preload" href="{{ get_url(path='fonts/anton-400-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ get_url(path='fonts/barlowcondensed-600-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ get_url(path='fonts/jetbrainsmono-var-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ get_url(path='fonts/fonts.css', cachebust=true) }}">
 <link rel="stylesheet" href="{{ get_url(path='css/app.css', cachebust=true) }}">
 <script src="{{ get_url(path='js/locale.js', cachebust=true) }}"></script>

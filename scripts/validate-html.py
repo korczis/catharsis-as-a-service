@@ -22,7 +22,7 @@ CSS_URL = re.compile(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)")
 CSS_DATA_URI = re.compile(r"url\(\s*(['\"])data:.*?\1\s*\)|url\(\s*data:[^)]*\)", re.S)
 SITEMAP_LOC = re.compile(r"<loc>([^<]+)</loc>")
 # Library pages must describe themselves as Article; no page may claim to be a medical resource.
-ARTICLE_PAGES = re.compile(r"^(cs/)?(research/[^/]+/|theory/[^/]+/|engineering/[^/]+/|advice/[^/]+/|methods/|models/|modely/|case-study/|pripadova-studie/|evidence/|glossary/|slovnik/|about/)index\.html$")
+ARTICLE_PAGES = re.compile(r"^(cs/)?(research/[^/]+/|theory/[^/]+/|engineering/[^/]+/|advice/[^/]+/|methods/|models/|modely/|case-study/|pripadova-studie/|author/|autor/|evidence/|glossary/|slovnik/|about/)index\.html$")
 FORBIDDEN_TYPES = {"MedicalWebPage", "MedicalScholarlyArticle", "MedicalCondition"}
 # Every content page has a page-specific social preview (static/og, scripts/render-social.py).
 CONTENT_PAGE_PREVIEW = True
@@ -103,6 +103,34 @@ class Page(HTMLParser):
             self.structured_data[-1] += data
         for link in self._open_links:
             link["text"] += data
+
+
+def empty_fields(node, path=""):
+    """Yield the paths of empty strings, lists and objects inside a JSON-LD node.
+
+    schema.org reads an empty value as a malformed one, not as an absent one: Google's rich-result
+    validator reports `"datePublished": ""` as 'Invalid value' and drops the page. Omit the key.
+    """
+    if isinstance(node, dict):
+        if not node:
+            yield path or "@graph node"
+        for key, value in node.items():
+            yield from empty_fields(value, f"{path}.{key}" if path else key)
+    elif isinstance(node, list):
+        if not node:
+            yield path or "@graph"
+        for index, value in enumerate(node):
+            yield from empty_fields(value, f"{path}[{index}]")
+    elif isinstance(node, str) and not node.strip():
+        yield path
+
+
+def misses_trailing_slash(ref, target):
+    """True when an internal link to a directory omits the trailing slash (a 301 hop per link)."""
+    if ref.startswith("#"):
+        return False
+    path = urlsplit(ref).path
+    return target.name == "index.html" and not path.endswith(("/", "index.html"))
 
 
 def resolve(ref, base_url, public, origin_file):
@@ -188,6 +216,8 @@ def main():
                     errors.append(f"{rel}: JSON-LD needs @context https://schema.org and a non-empty @graph")
                     continue
                 structured_nodes += len(document["@graph"])
+                for field in empty_fields(document["@graph"], "@graph"):
+                    errors.append(f"{rel}: JSON-LD {field} is empty; omit the key instead")
                 types = {node.get("@type") for node in document["@graph"]}
                 if "WebSite" not in types:
                     errors.append(f"{rel}: JSON-LD graph has no WebSite node")
@@ -210,6 +240,8 @@ def main():
             if not target.exists():
                 errors.append(f"{rel}: broken reference {ref}")
                 continue
+            if misses_trailing_slash(ref, target):
+                errors.append(f"{rel}: {ref} omits the trailing slash and is served as a 301")
             if fragment and target.suffix == ".html":
                 anchors_checked += 1
                 if fragment not in pages[target].ids:

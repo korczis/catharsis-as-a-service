@@ -3,11 +3,54 @@
 
 {% component discover.terms(content: string, lang: string) %}
 {%- set glossary = load_data(path="data/glossary.toml") -%}
-{%- set haystack = content | striptags | lower -%}
+{#- Punctuation becomes whitespace and the text is padded with spaces, so a word can be matched at a
+    boundary instead of as a fragment ("awe" must not light up on "aware"). -#}
+{%- set text = content | striptags | lower
+  | replace(from="\n", to=" ") | replace(from=".", to=" ") | replace(from=",", to=" ") | replace(from=";", to=" ")
+  | replace(from=":", to=" ") | replace(from="(", to=" ") | replace(from=")", to=" ")
+  | replace(from="[", to=" ") | replace(from="]", to=" ") | replace(from="/", to=" ")
+  | replace(from="!", to=" ") | replace(from="?", to=" ") | replace(from="“", to=" ")
+  | replace(from="”", to=" ") | replace(from="„", to=" ") | replace(from="\"", to=" ")
+  | replace(from="’", to=" ") | replace(from="—", to=" ") | replace(from="–", to=" ") -%}
+{%- set haystack = " " ~ text ~ " " -%}
 {%- set_global found_terms = [] -%}
 {%- for t in glossary.terms %}
-  {%- set needle = t.term[lang] | lower -%}
-  {%- if needle | length > 4 and needle in haystack and found_terms | length < 16 %}{% set_global found_terms = [...found_terms, t] %}{% endif -%}
+  {%- if found_terms | length < 16 %}
+  {#- A term is present when every meaningful word of it is, in any order and in any inflection.
+      Czech inflects, so words are compared as stems (the ending dropped) rather than as the
+      dictionary form: "expresivní psaní" has to match "ve studiích expresivního psaní". English
+      endings are shorter, so one character is enough there. A label with a parenthetical gloss
+      ("Arousal (aktivace)") never occurs whole in prose, so the gloss is tried as a second
+      candidate when the head word is not in the text. -#}
+  {%- set candidates = t.term[lang] | lower | split(pat=" (") -%}
+  {%- set_global term_found = false -%}
+  {%- for candidate in candidates %}
+    {%- if not term_found %}
+    {%- set words = candidate | replace(from=")", to="") | split(pat=" ") -%}
+    {%- set_global words_needed = 0 -%}
+    {%- set_global words_found = 0 -%}
+    {%- for w in words %}
+      {%- set size = w | length -%}
+      {%- if size > 2 %}
+      {%- set_global words_needed = words_needed + 1 -%}
+      {%- if size < 5 %}
+        {#- Too short to stem without matching unrelated words: require the whole word. -#}
+        {%- set_global probe = " " ~ w ~ " " -%}
+      {%- elif lang == "cs" and size > 5 %}
+        {%- set_global stem = w | truncate(length=size - 2, end="") -%}
+        {%- set_global probe = " " ~ stem -%}
+      {%- else %}
+        {%- set_global stem = w | truncate(length=size - 1, end="") -%}
+        {%- set_global probe = " " ~ stem -%}
+      {%- endif %}
+      {%- if probe in haystack %}{% set_global words_found = words_found + 1 %}{% endif -%}
+      {%- endif %}
+    {%- endfor -%}
+    {%- if words_needed > 0 and words_found == words_needed %}{% set_global term_found = true %}{% endif -%}
+    {%- endif %}
+  {%- endfor -%}
+  {%- if term_found %}{% set_global found_terms = [...found_terms, t] %}{% endif -%}
+  {%- endif %}
 {%- endfor -%}
 {%- if found_terms | length > 0 %}
 <section class="aside-block" aria-labelledby="terms-title" data-terms>

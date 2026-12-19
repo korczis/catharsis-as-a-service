@@ -18,7 +18,9 @@
     <div class="mt-4">{{ <library.tags tags={page.taxonomies.tags or []} lang={lang} /> }}</div>
 
     <div class="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
-      <aside class="aside-rail space-y-10 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+      {#- A div, not an aside: a complementary landmark nested inside <main> is not top level
+          (axe landmark-complementary-is-top-level). The blocks inside keep their own names. -#}
+      <div class="aside-rail space-y-10 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
         <section class="aside-block" aria-labelledby="abstract-title">
           <h2 id="abstract-title" class="label">{{ trans(key="abstract", lang=lang) }}</h2>
           <p class="mt-3">{{ page.extra.summary }}</p>
@@ -35,7 +37,7 @@
           </ol>
         </nav>
         {%- endif %}
-      </aside>
+      </div>
       <div class="lg:col-span-8">
         {%- set claim_path = page.relative_path | replace(from="." ~ lang ~ ".md", to=".md") %}
         <div class="figures">{{ <library.figures figures={page.extra.figures} lang={lang} /> }}</div>

@@ -32,13 +32,13 @@ LABELS = {
         "": "Artwork and library", "research": "Research", "theory": "Theory", "advice": "Advice",
         "methods": "Methods", "models": "Interactive models", "evidence": "Evidence", "glossary": "Glossary",
         "status": "Status", "about": "About", "guides": "Guides", "commands": "Commands",
-        "artifacts": "Artifacts", "search": "Search", "engineering": "Engineering", "case-study": "Case study",
+        "artifacts": "Artifacts", "search": "Search", "engineering": "Engineering", "case-study": "Case study", "author": "Author",
     },
     "cs": {
         "": "Dílo a knihovna", "research": "Výzkum", "theory": "Teorie", "advice": "Rady",
         "methods": "Metody", "models": "Interaktivní modely", "evidence": "Důkazy", "glossary": "Slovník",
         "status": "Stav", "about": "O projektu", "guides": "Návody", "commands": "Příkazy",
-        "artifacts": "Artefakty", "search": "Hledat", "engineering": "Technika", "case-study": "Případová studie",
+        "artifacts": "Artefakty", "search": "Hledat", "engineering": "Technika", "case-study": "Případová studie", "author": "O autorovi",
     },
 }
 LINES = {"en": "relief detected ≠ cause resolved", "cs": "úleva zaznamenána ≠ příčina vyřešena"}
