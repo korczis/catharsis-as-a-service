@@ -8,9 +8,11 @@
   <p class="poster-series-label" role="note"><span class="kind-label kind-artistic">{{ trans(key="kind_artistic", lang=lang) }}</span> {{ trans(key="poster_series_label", lang=lang) }}</p>
   <ul class="poster-grid">
     {%- for item in fig.items %}
-    {%- set large = resize_image(path=item.src, width=900, op="fit_width", format="webp", quality=84) %}
-    {%- set small = resize_image(path=item.src, width=480, op="fit_width", format="webp", quality=82) %}
-    {%- set full = resize_image(path=item.src, width=1024, op="fit_width", format="webp", quality=90) %}
+    {#- Posters are the bulk of a full-page scroll (2.1 MB of images on the landing page at q84).
+        Quality 75 measures ~25% smaller per derivative on the same PNG sources. -#}
+    {%- set large = resize_image(path=item.src, width=900, op="fit_width", format="webp", quality=75) %}
+    {%- set small = resize_image(path=item.src, width=480, op="fit_width", format="webp", quality=75) %}
+    {%- set full = resize_image(path=item.src, width=1024, op="fit_width", format="webp", quality=82) %}
     <li class="screen" id="{{ fig.id }}-{{ loop.index }}">
       <a class="screen-frame poster-frame-small" href="{{ get_url(path=item.src) }}" target="_blank" rel="noopener"
         data-screen-open data-full="{{ full.url }}" data-width="{{ full.width }}" data-height="{{ full.height }}"
@@ -25,7 +27,7 @@
   </ul>
   <figcaption id="{{ fig.id }}-caption" class="screen-figcaption">{{ fig.caption }}</figcaption>
   {%- set first = fig.items | first %}
-  {%- set first_full = resize_image(path=first.src, width=1024, op="fit_width", format="webp", quality=90) %}
+  {%- set first_full = resize_image(path=first.src, width=1024, op="fit_width", format="webp", quality=82) %}
   <div id="{{ fig.id }}-viewer" data-screen-viewer="{{ fig.id }}" tabindex="-1" aria-hidden="true" role="dialog" aria-modal="true"
     aria-labelledby="{{ fig.id }}-viewer-title" class="viewer screen-viewer poster-viewer fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8">
     <div class="screen-viewer-body relative flex flex-col gap-3">

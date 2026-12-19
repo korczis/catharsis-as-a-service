@@ -65,6 +65,54 @@
       "subject": "feat(figures): add data-driven curves and pipeline figure kinds",
       "ts": "2026-09-14T15:58:31Z",
       "url": "https://github.com/korczis/catharsis-as-a-service/commit/eca8874c202444df5fd99d443fa160fbad6ccd04"
+    },
+    {
+      "sha": "17684e1d62916f8f3835765e01fd56ac4225586c",
+      "subject": "feat(advice): extend nine advice entries with verified research",
+      "ts": "2026-09-14T16:04:36Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/commit/17684e1d62916f8f3835765e01fd56ac4225586c"
+    },
+    {
+      "sha": "31d4c8737489a8110d12b703d4097fcba8032247",
+      "subject": "fix(figures): keep curves and pipeline legible on a phone",
+      "ts": "2026-09-14T16:20:40Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/commit/31d4c8737489a8110d12b703d4097fcba8032247"
+    },
+    {
+      "sha": "ca5a8f957a752424304e5ab7cfe0ec679da352eb",
+      "subject": "fix(figures): apply the figure review to accessibility and Czech",
+      "ts": "2026-09-14T16:28:44Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/commit/ca5a8f957a752424304e5ab7cfe0ec679da352eb"
+    },
+    {
+      "sha": "f058e948d2ad3c4ecc7d7264333c3db35f6b45bb",
+      "subject": "feat(studies): give every cited work a page of its own",
+      "ts": "2026-09-14T16:54:48Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/commit/f058e948d2ad3c4ecc7d7264333c3db35f6b45bb"
+    },
+    {
+      "sha": "ba9cb4c33461b3e437e73a17a344084a1a8a25b5",
+      "subject": "feat(library): add theory, interactive models, search, case study and engineering articles",
+      "ts": "2026-09-14T16:57:58Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/commit/ba9cb4c33461b3e437e73a17a344084a1a8a25b5"
+    },
+    {
+      "sha": "599774aaae18039a6c88cee5e6048a856336c240",
+      "subject": "feat(layout): lay figures, tables and code to their column instead of scrolling",
+      "ts": "2026-09-14T17:13:13Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/commit/599774aaae18039a6c88cee5e6048a856336c240"
+    },
+    {
+      "sha": "bcc3535be0b4a52495aa96851de5da2c6085b506",
+      "subject": "feat(layout): enforce and document that nothing inside the page scrolls",
+      "ts": "2026-09-14T17:13:44Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/commit/bcc3535be0b4a52495aa96851de5da2c6085b506"
+    },
+    {
+      "sha": "ac80b712d2be61c18636e7a39877de80289a5568",
+      "subject": "feat(terms): give every glossary term a page of its own",
+      "ts": "2026-09-14T17:28:37Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/commit/ac80b712d2be61c18636e7a39877de80289a5568"
     }
   ],
   "events": [
@@ -1140,18 +1188,546 @@
       "ts": "2026-09-14T15:43:36Z"
     },
     {
-      "detail_cs": "Pro tento commit neběžela pipeline Pages (workflow ještě neexistoval).",
-      "detail_en": "No Pages pipeline run for this commit (it predates the workflow).",
+      "detail_cs": "Pipeline Pages: běh 34865814996 success.",
+      "detail_en": "Pages pipeline: run 34865814996 success.",
       "id": "commit-eca8874",
       "kind": "commit",
       "links": [
         {
           "label": "commit eca8874",
           "url": "https://github.com/korczis/catharsis-as-a-service/commit/eca8874c202444df5fd99d443fa160fbad6ccd04"
+        },
+        {
+          "label": "run 34865814996",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34865814996"
         }
       ],
       "title_en": "feat(figures): add data-driven curves and pipeline figure kinds",
       "ts": "2026-09-14T15:58:31Z"
+    },
+    {
+      "detail_cs": "10 jobů za 4 min 53 s: 10 prošlo.",
+      "detail_en": "10 jobs in 4 min 53 s: 10 passed.",
+      "id": "pipeline-34865814996",
+      "kind": "pipeline",
+      "links": [
+        {
+          "label": "run 34865814996",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34865814996"
+        },
+        {
+          "label": "commit eca8874",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/eca8874c202444df5fd99d443fa160fbad6ccd04"
+        }
+      ],
+      "title_cs": "Pipeline Pages prošla: feat(figures): add data-driven curves and pipeline figure kinds",
+      "title_en": "Pages pipeline passed: feat(figures): add data-driven curves and pipeline figure kinds",
+      "ts": "2026-09-14T16:00:07Z"
+    },
+    {
+      "detail_cs": "Pipeline Pages: běh 34866375596 success.",
+      "detail_en": "Pages pipeline: run 34866375596 success.",
+      "id": "commit-17684e1",
+      "kind": "commit",
+      "links": [
+        {
+          "label": "commit 17684e1",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/17684e1d62916f8f3835765e01fd56ac4225586c"
+        },
+        {
+          "label": "run 34866375596",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34866375596"
+        }
+      ],
+      "title_en": "feat(advice): extend nine advice entries with verified research",
+      "ts": "2026-09-14T16:04:36Z"
+    },
+    {
+      "detail_cs": "Vytvořeno jobem Release v běhu 34865814996 poté, co pro commit eca8874 prošly Deploy a Verify production.",
+      "detail_en": "Cut by the Release job of run 34865814996 after Deploy and Verify production passed for commit eca8874.",
+      "id": "release-v0-7-0",
+      "kind": "release",
+      "links": [
+        {
+          "label": "v0.7.0",
+          "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.7.0"
+        },
+        {
+          "label": "run 34865814996",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34865814996"
+        },
+        {
+          "label": "commit eca8874",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/eca8874c202444df5fd99d443fa160fbad6ccd04"
+        }
+      ],
+      "title_cs": "Publikováno vydání v0.7.0",
+      "title_en": "Release v0.7.0 published",
+      "ts": "2026-09-14T16:04:57Z"
+    },
+    {
+      "detail_cs": "10 jobů za 4 min 56 s: 10 prošlo.",
+      "detail_en": "10 jobs in 4 min 56 s: 10 passed.",
+      "id": "pipeline-34866375596",
+      "kind": "pipeline",
+      "links": [
+        {
+          "label": "run 34866375596",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34866375596"
+        },
+        {
+          "label": "commit 17684e1",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/17684e1d62916f8f3835765e01fd56ac4225586c"
+        }
+      ],
+      "title_cs": "Pipeline Pages prošla: feat(advice): extend nine advice entries with verified research",
+      "title_en": "Pages pipeline passed: feat(advice): extend nine advice entries with verified research",
+      "ts": "2026-09-14T16:05:16Z"
+    },
+    {
+      "detail_cs": "Checkpoint úlohy zaznamenaný v ledgeru; soubor s poznámkou k němu uchován není.",
+      "detail_en": "Checkpoint of the task recorded in the ledger; no note file is retained for it.",
+      "id": "checkpoint-20260914t160619z",
+      "kind": "checkpoint",
+      "links": [
+        {
+          "label": "commit 17684e1",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/17684e1d62916f8f3835765e01fd56ac4225586c"
+        }
+      ],
+      "task": "t-20260914145407-5f45",
+      "title_cs": "Checkpoint: Extend the site: more research and advice, per-page social previews, search and glossary cross-linking, second artifact Closure as a Service",
+      "title_en": "Checkpoint: Extend the site: more research and advice, per-page social previews, search and glossary cross-linking, second artifact Closure as a Service",
+      "ts": "2026-09-14T16:06:19Z"
+    },
+    {
+      "detail_cs": "Vytvořeno jobem Release v běhu 34866375596 poté, co pro commit 17684e1 prošly Deploy a Verify production.",
+      "detail_en": "Cut by the Release job of run 34866375596 after Deploy and Verify production passed for commit 17684e1.",
+      "id": "release-v0-8-0",
+      "kind": "release",
+      "links": [
+        {
+          "label": "v0.8.0",
+          "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.8.0"
+        },
+        {
+          "label": "run 34866375596",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34866375596"
+        },
+        {
+          "label": "commit 17684e1",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/17684e1d62916f8f3835765e01fd56ac4225586c"
+        }
+      ],
+      "title_cs": "Publikováno vydání v0.8.0",
+      "title_en": "Release v0.8.0 published",
+      "ts": "2026-09-14T16:10:08Z"
+    },
+    {
+      "detail_cs": "Pipeline Pages: běh 34868057034 success.",
+      "detail_en": "Pages pipeline: run 34868057034 success.",
+      "id": "commit-31d4c87",
+      "kind": "commit",
+      "links": [
+        {
+          "label": "commit 31d4c87",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/31d4c8737489a8110d12b703d4097fcba8032247"
+        },
+        {
+          "label": "run 34868057034",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34868057034"
+        }
+      ],
+      "title_en": "fix(figures): keep curves and pipeline legible on a phone",
+      "ts": "2026-09-14T16:20:40Z"
+    },
+    {
+      "detail_cs": "10 jobů za 5 min 11 s: 10 prošlo.",
+      "detail_en": "10 jobs in 5 min 11 s: 10 passed.",
+      "id": "pipeline-34868057034",
+      "kind": "pipeline",
+      "links": [
+        {
+          "label": "run 34868057034",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34868057034"
+        },
+        {
+          "label": "commit 31d4c87",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/31d4c8737489a8110d12b703d4097fcba8032247"
+        }
+      ],
+      "title_cs": "Pipeline Pages prošla: fix(figures): keep curves and pipeline legible on a phone",
+      "title_en": "Pages pipeline passed: fix(figures): keep curves and pipeline legible on a phone",
+      "ts": "2026-09-14T16:21:05Z"
+    },
+    {
+      "detail_cs": "Vytvořeno jobem Release v běhu 34868057034 poté, co pro commit 31d4c87 prošly Deploy a Verify production.",
+      "detail_en": "Cut by the Release job of run 34868057034 after Deploy and Verify production passed for commit 31d4c87.",
+      "id": "release-v0-8-1",
+      "kind": "release",
+      "links": [
+        {
+          "label": "v0.8.1",
+          "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.8.1"
+        },
+        {
+          "label": "run 34868057034",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34868057034"
+        },
+        {
+          "label": "commit 31d4c87",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/31d4c8737489a8110d12b703d4097fcba8032247"
+        }
+      ],
+      "title_cs": "Publikováno vydání v0.8.1",
+      "title_en": "Release v0.8.1 published",
+      "ts": "2026-09-14T16:26:14Z"
+    },
+    {
+      "detail_cs": "Pipeline Pages: běh 34868900239 success.",
+      "detail_en": "Pages pipeline: run 34868900239 success.",
+      "id": "commit-ca5a8f9",
+      "kind": "commit",
+      "links": [
+        {
+          "label": "commit ca5a8f9",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ca5a8f957a752424304e5ab7cfe0ec679da352eb"
+        },
+        {
+          "label": "run 34868900239",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34868900239"
+        }
+      ],
+      "title_en": "fix(figures): apply the figure review to accessibility and Czech",
+      "ts": "2026-09-14T16:28:44Z"
+    },
+    {
+      "detail_cs": "10 jobů za 5 min 3 s: 10 prošlo.",
+      "detail_en": "10 jobs in 5 min 3 s: 10 passed.",
+      "id": "pipeline-34868900239",
+      "kind": "pipeline",
+      "links": [
+        {
+          "label": "run 34868900239",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34868900239"
+        },
+        {
+          "label": "commit ca5a8f9",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ca5a8f957a752424304e5ab7cfe0ec679da352eb"
+        }
+      ],
+      "title_cs": "Pipeline Pages prošla: fix(figures): apply the figure review to accessibility and Czech",
+      "title_en": "Pages pipeline passed: fix(figures): apply the figure review to accessibility and Czech",
+      "ts": "2026-09-14T16:29:09Z"
+    },
+    {
+      "detail_cs": "Vytvořeno jobem Release v běhu 34868900239 poté, co pro commit ca5a8f9 prošly Deploy a Verify production.",
+      "detail_en": "Cut by the Release job of run 34868900239 after Deploy and Verify production passed for commit ca5a8f9.",
+      "id": "release-v0-8-2",
+      "kind": "release",
+      "links": [
+        {
+          "label": "v0.8.2",
+          "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.8.2"
+        },
+        {
+          "label": "run 34868900239",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34868900239"
+        },
+        {
+          "label": "commit ca5a8f9",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ca5a8f957a752424304e5ab7cfe0ec679da352eb"
+        }
+      ],
+      "title_cs": "Publikováno vydání v0.8.2",
+      "title_en": "Release v0.8.2 published",
+      "ts": "2026-09-14T16:34:09Z"
+    },
+    {
+      "detail_cs": "Checkpoint úlohy zaznamenaný v ledgeru; soubor s poznámkou k němu uchován není.",
+      "detail_en": "Checkpoint of the task recorded in the ledger; no note file is retained for it.",
+      "id": "checkpoint-20260914t163443z",
+      "kind": "checkpoint",
+      "links": [
+        {
+          "label": "commit ca5a8f9",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ca5a8f957a752424304e5ab7cfe0ec679da352eb"
+        }
+      ],
+      "task": "t-20260914145407-5f45",
+      "title_cs": "Checkpoint: Extend the site: more research and advice, per-page social previews, search and glossary cross-linking, second artifact Closure as a Service",
+      "title_en": "Checkpoint: Extend the site: more research and advice, per-page social previews, search and glossary cross-linking, second artifact Closure as a Service",
+      "ts": "2026-09-14T16:34:43Z"
+    },
+    {
+      "detail_cs": "Pipeline Pages: běh 34871562491 success.",
+      "detail_en": "Pages pipeline: run 34871562491 success.",
+      "id": "commit-f058e94",
+      "kind": "commit",
+      "links": [
+        {
+          "label": "commit f058e94",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/f058e948d2ad3c4ecc7d7264333c3db35f6b45bb"
+        },
+        {
+          "label": "run 34871562491",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34871562491"
+        }
+      ],
+      "title_en": "feat(studies): give every cited work a page of its own",
+      "ts": "2026-09-14T16:54:48Z"
+    },
+    {
+      "detail_cs": "10 jobů za 4 min 48 s: 10 prošlo.",
+      "detail_en": "10 jobs in 4 min 48 s: 10 passed.",
+      "id": "pipeline-34871562491",
+      "kind": "pipeline",
+      "links": [
+        {
+          "label": "run 34871562491",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34871562491"
+        },
+        {
+          "label": "commit f058e94",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/f058e948d2ad3c4ecc7d7264333c3db35f6b45bb"
+        }
+      ],
+      "title_cs": "Pipeline Pages prošla: feat(studies): give every cited work a page of its own",
+      "title_en": "Pages pipeline passed: feat(studies): give every cited work a page of its own",
+      "ts": "2026-09-14T16:55:12Z"
+    },
+    {
+      "detail_cs": "Pipeline Pages: běh 34872217346 success.",
+      "detail_en": "Pages pipeline: run 34872217346 success.",
+      "id": "commit-ba9cb4c",
+      "kind": "commit",
+      "links": [
+        {
+          "label": "commit ba9cb4c",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ba9cb4c33461b3e437e73a17a344084a1a8a25b5"
+        },
+        {
+          "label": "run 34872217346",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34872217346"
+        }
+      ],
+      "title_en": "feat(library): add theory, interactive models, search, case study and engineering articles",
+      "ts": "2026-09-14T16:57:58Z"
+    },
+    {
+      "detail_cs": "Vytvořeno jobem Release v běhu 34871562491 poté, co pro commit f058e94 prošly Deploy a Verify production.",
+      "detail_en": "Cut by the Release job of run 34871562491 after Deploy and Verify production passed for commit f058e94.",
+      "id": "release-v0-9-0",
+      "kind": "release",
+      "links": [
+        {
+          "label": "v0.9.0",
+          "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.9.0"
+        },
+        {
+          "label": "run 34871562491",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34871562491"
+        },
+        {
+          "label": "commit f058e94",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/f058e948d2ad3c4ecc7d7264333c3db35f6b45bb"
+        }
+      ],
+      "title_cs": "Publikováno vydání v0.9.0",
+      "title_en": "Release v0.9.0 published",
+      "ts": "2026-09-14T16:59:57Z"
+    },
+    {
+      "detail_cs": "Checkpoint úlohy zaznamenaný v ledgeru; soubor s poznámkou k němu uchován není.",
+      "detail_en": "Checkpoint of the task recorded in the ledger; no note file is retained for it.",
+      "id": "checkpoint-20260914t170021z",
+      "kind": "checkpoint",
+      "links": [
+        {
+          "label": "commit ba9cb4c",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ba9cb4c33461b3e437e73a17a344084a1a8a25b5"
+        }
+      ],
+      "task": "t-20260914145407-5f45",
+      "title_cs": "Checkpoint: Extend the site: more research and advice, per-page social previews, search and glossary cross-linking, second artifact Closure as a Service",
+      "title_en": "Checkpoint: Extend the site: more research and advice, per-page social previews, search and glossary cross-linking, second artifact Closure as a Service",
+      "ts": "2026-09-14T17:00:21Z"
+    },
+    {
+      "detail_cs": "10 jobů za 6 min 46 s: 10 prošlo.",
+      "detail_en": "10 jobs in 6 min 46 s: 10 passed.",
+      "id": "pipeline-34872217346",
+      "kind": "pipeline",
+      "links": [
+        {
+          "label": "run 34872217346",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34872217346"
+        },
+        {
+          "label": "commit ba9cb4c",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ba9cb4c33461b3e437e73a17a344084a1a8a25b5"
+        }
+      ],
+      "title_cs": "Pipeline Pages prošla: feat(library): add theory, interactive models, search, case study and…",
+      "title_en": "Pages pipeline passed: feat(library): add theory, interactive models, search, case study and…",
+      "ts": "2026-09-14T17:01:41Z"
+    },
+    {
+      "detail_cs": "Vytvořeno jobem Release v běhu 34872217346 poté, co pro commit ba9cb4c prošly Deploy a Verify production.",
+      "detail_en": "Cut by the Release job of run 34872217346 after Deploy and Verify production passed for commit ba9cb4c.",
+      "id": "release-v0-10-0",
+      "kind": "release",
+      "links": [
+        {
+          "label": "v0.10.0",
+          "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.10.0"
+        },
+        {
+          "label": "run 34872217346",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34872217346"
+        },
+        {
+          "label": "commit ba9cb4c",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ba9cb4c33461b3e437e73a17a344084a1a8a25b5"
+        }
+      ],
+      "title_cs": "Publikováno vydání v0.10.0",
+      "title_en": "Release v0.10.0 published",
+      "ts": "2026-09-14T17:08:24Z"
+    },
+    {
+      "detail_cs": "Pro tento commit neběžela pipeline Pages (workflow ještě neexistoval).",
+      "detail_en": "No Pages pipeline run for this commit (it predates the workflow).",
+      "id": "commit-599774a",
+      "kind": "commit",
+      "links": [
+        {
+          "label": "commit 599774a",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/599774aaae18039a6c88cee5e6048a856336c240"
+        }
+      ],
+      "title_en": "feat(layout): lay figures, tables and code to their column instead of scrolling",
+      "ts": "2026-09-14T17:13:13Z"
+    },
+    {
+      "detail_cs": "Pipeline Pages: běh 34873804680 success.",
+      "detail_en": "Pages pipeline: run 34873804680 success.",
+      "id": "commit-bcc3535",
+      "kind": "commit",
+      "links": [
+        {
+          "label": "commit bcc3535",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/bcc3535be0b4a52495aa96851de5da2c6085b506"
+        },
+        {
+          "label": "run 34873804680",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34873804680"
+        }
+      ],
+      "title_en": "feat(layout): enforce and document that nothing inside the page scrolls",
+      "ts": "2026-09-14T17:13:44Z"
+    },
+    {
+      "detail_cs": "10 jobů za 6 min 36 s: 10 prošlo.",
+      "detail_en": "10 jobs in 6 min 36 s: 10 passed.",
+      "id": "pipeline-34873804680",
+      "kind": "pipeline",
+      "links": [
+        {
+          "label": "run 34873804680",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34873804680"
+        },
+        {
+          "label": "commit bcc3535",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/bcc3535be0b4a52495aa96851de5da2c6085b506"
+        }
+      ],
+      "title_cs": "Pipeline Pages prošla: feat(layout): enforce and document that nothing inside the page scrolls",
+      "title_en": "Pages pipeline passed: feat(layout): enforce and document that nothing inside the page scrolls",
+      "ts": "2026-09-14T17:17:03Z"
+    },
+    {
+      "detail_cs": "Vytvořeno jobem Release v běhu 34873804680 poté, co pro commit bcc3535 prošly Deploy a Verify production.",
+      "detail_en": "Cut by the Release job of run 34873804680 after Deploy and Verify production passed for commit bcc3535.",
+      "id": "release-v0-11-0",
+      "kind": "release",
+      "links": [
+        {
+          "label": "v0.11.0",
+          "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.11.0"
+        },
+        {
+          "label": "run 34873804680",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34873804680"
+        },
+        {
+          "label": "commit bcc3535",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/bcc3535be0b4a52495aa96851de5da2c6085b506"
+        }
+      ],
+      "title_cs": "Publikováno vydání v0.11.0",
+      "title_en": "Release v0.11.0 published",
+      "ts": "2026-09-14T17:23:35Z"
+    },
+    {
+      "detail_cs": "Pipeline Pages: běh 34875052315 success.",
+      "detail_en": "Pages pipeline: run 34875052315 success.",
+      "id": "commit-ac80b71",
+      "kind": "commit",
+      "links": [
+        {
+          "label": "commit ac80b71",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ac80b712d2be61c18636e7a39877de80289a5568"
+        },
+        {
+          "label": "run 34875052315",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34875052315"
+        }
+      ],
+      "title_en": "feat(terms): give every glossary term a page of its own",
+      "ts": "2026-09-14T17:28:37Z"
+    },
+    {
+      "detail_cs": "10 jobů za 6 min 27 s: 10 prošlo.",
+      "detail_en": "10 jobs in 6 min 27 s: 10 passed.",
+      "id": "pipeline-34875052315",
+      "kind": "pipeline",
+      "links": [
+        {
+          "label": "run 34875052315",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34875052315"
+        },
+        {
+          "label": "commit ac80b71",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ac80b712d2be61c18636e7a39877de80289a5568"
+        }
+      ],
+      "title_cs": "Pipeline Pages prošla: feat(terms): give every glossary term a page of its own",
+      "title_en": "Pages pipeline passed: feat(terms): give every glossary term a page of its own",
+      "ts": "2026-09-14T17:29:22Z"
+    },
+    {
+      "detail_cs": "Vytvořeno jobem Release v běhu 34875052315 poté, co pro commit ac80b71 prošly Deploy a Verify production.",
+      "detail_en": "Cut by the Release job of run 34875052315 after Deploy and Verify production passed for commit ac80b71.",
+      "id": "release-v0-12-0",
+      "kind": "release",
+      "links": [
+        {
+          "label": "v0.12.0",
+          "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.12.0"
+        },
+        {
+          "label": "run 34875052315",
+          "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34875052315"
+        },
+        {
+          "label": "commit ac80b71",
+          "url": "https://github.com/korczis/catharsis-as-a-service/commit/ac80b712d2be61c18636e7a39877de80289a5568"
+        }
+      ],
+      "title_cs": "Publikováno vydání v0.12.0",
+      "title_en": "Release v0.12.0 published",
+      "ts": "2026-09-14T17:35:47Z"
     }
   ],
   "findings": [
@@ -1332,17 +1908,17 @@
   ],
   "generated_from": {
     "adrs_proposed": 1,
-    "checkpoints": 7,
-    "commits": 11,
+    "checkpoints": 10,
+    "commits": 19,
     "decisions": 4,
-    "events": 61,
+    "events": 88,
     "findings": 8,
     "handovers": 4,
-    "ledger_events": 30,
-    "pipeline_runs": 8,
-    "releases": 6,
+    "ledger_events": 33,
+    "pipeline_runs": 16,
+    "releases": 14,
     "tasks": 6,
-    "through": "2026-09-14T15:58:31Z"
+    "through": "2026-09-14T17:35:47Z"
   },
   "majordomus_version": "0.6.0",
   "milestones": {
@@ -1966,6 +2542,662 @@
       "title": "feat(research): expand measuring-emotion with verified sources",
       "updated": "2026-09-14T15:43:40Z",
       "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34863500153"
+    },
+    {
+      "conclusion": "success",
+      "created": "2026-09-14T16:00:07Z",
+      "id": 34865814996,
+      "jobs": [
+        {
+          "completed": "2026-09-14T16:00:18Z",
+          "conclusion": "success",
+          "name": "CI / Conventional commits",
+          "seconds": 6,
+          "started": "2026-09-14T16:00:12Z"
+        },
+        {
+          "completed": "2026-09-14T16:01:55Z",
+          "conclusion": "success",
+          "name": "CI / End-to-end (subpath preview)",
+          "seconds": 103,
+          "started": "2026-09-14T16:00:12Z"
+        },
+        {
+          "completed": "2026-09-14T16:00:24Z",
+          "conclusion": "success",
+          "name": "CI / Majordomus supervision",
+          "seconds": 13,
+          "started": "2026-09-14T16:00:11Z"
+        },
+        {
+          "completed": "2026-09-14T16:00:44Z",
+          "conclusion": "success",
+          "name": "CI / Python tests",
+          "seconds": 32,
+          "started": "2026-09-14T16:00:12Z"
+        },
+        {
+          "completed": "2026-09-14T16:00:34Z",
+          "conclusion": "success",
+          "name": "CI / References (Crossref)",
+          "seconds": 22,
+          "started": "2026-09-14T16:00:12Z"
+        },
+        {
+          "completed": "2026-09-14T16:00:38Z",
+          "conclusion": "success",
+          "name": "CI / Rust",
+          "seconds": 26,
+          "started": "2026-09-14T16:00:12Z"
+        },
+        {
+          "completed": "2026-09-14T16:00:31Z",
+          "conclusion": "success",
+          "name": "CI / Validate and build",
+          "seconds": 19,
+          "started": "2026-09-14T16:00:12Z"
+        },
+        {
+          "completed": "2026-09-14T16:02:39Z",
+          "conclusion": "success",
+          "name": "Deploy",
+          "seconds": 40,
+          "started": "2026-09-14T16:01:59Z"
+        },
+        {
+          "completed": "2026-09-14T16:04:59Z",
+          "conclusion": "success",
+          "name": "Release",
+          "seconds": 9,
+          "started": "2026-09-14T16:04:50Z"
+        },
+        {
+          "completed": "2026-09-14T16:04:47Z",
+          "conclusion": "success",
+          "name": "Verify production",
+          "seconds": 125,
+          "started": "2026-09-14T16:02:42Z"
+        }
+      ],
+      "seconds": 293,
+      "sha": "eca8874c202444df5fd99d443fa160fbad6ccd04",
+      "title": "feat(figures): add data-driven curves and pipeline figure kinds",
+      "updated": "2026-09-14T16:05:00Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34865814996"
+    },
+    {
+      "conclusion": "success",
+      "created": "2026-09-14T16:05:16Z",
+      "id": 34866375596,
+      "jobs": [
+        {
+          "completed": "2026-09-14T16:05:29Z",
+          "conclusion": "success",
+          "name": "CI / Conventional commits",
+          "seconds": 8,
+          "started": "2026-09-14T16:05:21Z"
+        },
+        {
+          "completed": "2026-09-14T16:07:09Z",
+          "conclusion": "success",
+          "name": "CI / End-to-end (subpath preview)",
+          "seconds": 109,
+          "started": "2026-09-14T16:05:20Z"
+        },
+        {
+          "completed": "2026-09-14T16:05:35Z",
+          "conclusion": "success",
+          "name": "CI / Majordomus supervision",
+          "seconds": 15,
+          "started": "2026-09-14T16:05:20Z"
+        },
+        {
+          "completed": "2026-09-14T16:05:51Z",
+          "conclusion": "success",
+          "name": "CI / Python tests",
+          "seconds": 30,
+          "started": "2026-09-14T16:05:21Z"
+        },
+        {
+          "completed": "2026-09-14T16:05:52Z",
+          "conclusion": "success",
+          "name": "CI / References (Crossref)",
+          "seconds": 32,
+          "started": "2026-09-14T16:05:20Z"
+        },
+        {
+          "completed": "2026-09-14T16:05:45Z",
+          "conclusion": "success",
+          "name": "CI / Rust",
+          "seconds": 24,
+          "started": "2026-09-14T16:05:21Z"
+        },
+        {
+          "completed": "2026-09-14T16:05:47Z",
+          "conclusion": "success",
+          "name": "CI / Validate and build",
+          "seconds": 26,
+          "started": "2026-09-14T16:05:21Z"
+        },
+        {
+          "completed": "2026-09-14T16:07:36Z",
+          "conclusion": "success",
+          "name": "Deploy",
+          "seconds": 22,
+          "started": "2026-09-14T16:07:14Z"
+        },
+        {
+          "completed": "2026-09-14T16:10:11Z",
+          "conclusion": "success",
+          "name": "Release",
+          "seconds": 12,
+          "started": "2026-09-14T16:09:59Z"
+        },
+        {
+          "completed": "2026-09-14T16:09:55Z",
+          "conclusion": "success",
+          "name": "Verify production",
+          "seconds": 134,
+          "started": "2026-09-14T16:07:41Z"
+        }
+      ],
+      "seconds": 296,
+      "sha": "17684e1d62916f8f3835765e01fd56ac4225586c",
+      "title": "feat(advice): extend nine advice entries with verified research",
+      "updated": "2026-09-14T16:10:12Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34866375596"
+    },
+    {
+      "conclusion": "success",
+      "created": "2026-09-14T16:21:05Z",
+      "id": 34868057034,
+      "jobs": [
+        {
+          "completed": "2026-09-14T16:21:17Z",
+          "conclusion": "success",
+          "name": "CI / Conventional commits",
+          "seconds": 8,
+          "started": "2026-09-14T16:21:09Z"
+        },
+        {
+          "completed": "2026-09-14T16:23:40Z",
+          "conclusion": "success",
+          "name": "CI / End-to-end (subpath preview)",
+          "seconds": 115,
+          "started": "2026-09-14T16:21:45Z"
+        },
+        {
+          "completed": "2026-09-14T16:21:26Z",
+          "conclusion": "success",
+          "name": "CI / Majordomus supervision",
+          "seconds": 17,
+          "started": "2026-09-14T16:21:09Z"
+        },
+        {
+          "completed": "2026-09-14T16:21:41Z",
+          "conclusion": "success",
+          "name": "CI / Python tests",
+          "seconds": 33,
+          "started": "2026-09-14T16:21:08Z"
+        },
+        {
+          "completed": "2026-09-14T16:21:36Z",
+          "conclusion": "success",
+          "name": "CI / References (Crossref)",
+          "seconds": 27,
+          "started": "2026-09-14T16:21:09Z"
+        },
+        {
+          "completed": "2026-09-14T16:21:35Z",
+          "conclusion": "success",
+          "name": "CI / Rust",
+          "seconds": 26,
+          "started": "2026-09-14T16:21:09Z"
+        },
+        {
+          "completed": "2026-09-14T16:21:33Z",
+          "conclusion": "success",
+          "name": "CI / Validate and build",
+          "seconds": 24,
+          "started": "2026-09-14T16:21:09Z"
+        },
+        {
+          "completed": "2026-09-14T16:24:04Z",
+          "conclusion": "success",
+          "name": "Deploy",
+          "seconds": 19,
+          "started": "2026-09-14T16:23:45Z"
+        },
+        {
+          "completed": "2026-09-14T16:26:15Z",
+          "conclusion": "success",
+          "name": "Release",
+          "seconds": 8,
+          "started": "2026-09-14T16:26:07Z"
+        },
+        {
+          "completed": "2026-09-14T16:26:04Z",
+          "conclusion": "success",
+          "name": "Verify production",
+          "seconds": 117,
+          "started": "2026-09-14T16:24:07Z"
+        }
+      ],
+      "seconds": 311,
+      "sha": "31d4c8737489a8110d12b703d4097fcba8032247",
+      "title": "fix(figures): keep curves and pipeline legible on a phone",
+      "updated": "2026-09-14T16:26:16Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34868057034"
+    },
+    {
+      "conclusion": "success",
+      "created": "2026-09-14T16:29:09Z",
+      "id": 34868900239,
+      "jobs": [
+        {
+          "completed": "2026-09-14T16:29:21Z",
+          "conclusion": "success",
+          "name": "CI / Conventional commits",
+          "seconds": 5,
+          "started": "2026-09-14T16:29:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:31:29Z",
+          "conclusion": "success",
+          "name": "CI / End-to-end (subpath preview)",
+          "seconds": 132,
+          "started": "2026-09-14T16:29:17Z"
+        },
+        {
+          "completed": "2026-09-14T16:29:32Z",
+          "conclusion": "success",
+          "name": "CI / Majordomus supervision",
+          "seconds": 15,
+          "started": "2026-09-14T16:29:17Z"
+        },
+        {
+          "completed": "2026-09-14T16:29:50Z",
+          "conclusion": "success",
+          "name": "CI / Python tests",
+          "seconds": 33,
+          "started": "2026-09-14T16:29:17Z"
+        },
+        {
+          "completed": "2026-09-14T16:30:01Z",
+          "conclusion": "success",
+          "name": "CI / References (Crossref)",
+          "seconds": 45,
+          "started": "2026-09-14T16:29:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:29:42Z",
+          "conclusion": "success",
+          "name": "CI / Rust",
+          "seconds": 26,
+          "started": "2026-09-14T16:29:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:29:37Z",
+          "conclusion": "success",
+          "name": "CI / Validate and build",
+          "seconds": 21,
+          "started": "2026-09-14T16:29:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:31:58Z",
+          "conclusion": "success",
+          "name": "Deploy",
+          "seconds": 24,
+          "started": "2026-09-14T16:31:34Z"
+        },
+        {
+          "completed": "2026-09-14T16:34:11Z",
+          "conclusion": "success",
+          "name": "Release",
+          "seconds": 9,
+          "started": "2026-09-14T16:34:02Z"
+        },
+        {
+          "completed": "2026-09-14T16:33:59Z",
+          "conclusion": "success",
+          "name": "Verify production",
+          "seconds": 119,
+          "started": "2026-09-14T16:32:00Z"
+        }
+      ],
+      "seconds": 303,
+      "sha": "ca5a8f957a752424304e5ab7cfe0ec679da352eb",
+      "title": "fix(figures): apply the figure review to accessibility and Czech",
+      "updated": "2026-09-14T16:34:12Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34868900239"
+    },
+    {
+      "conclusion": "success",
+      "created": "2026-09-14T16:55:12Z",
+      "id": 34871562491,
+      "jobs": [
+        {
+          "completed": "2026-09-14T16:55:22Z",
+          "conclusion": "success",
+          "name": "CI / Conventional commits",
+          "seconds": 6,
+          "started": "2026-09-14T16:55:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:57:06Z",
+          "conclusion": "success",
+          "name": "CI / End-to-end (subpath preview)",
+          "seconds": 110,
+          "started": "2026-09-14T16:55:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:55:32Z",
+          "conclusion": "success",
+          "name": "CI / Majordomus supervision",
+          "seconds": 15,
+          "started": "2026-09-14T16:55:17Z"
+        },
+        {
+          "completed": "2026-09-14T16:55:56Z",
+          "conclusion": "success",
+          "name": "CI / Python tests",
+          "seconds": 40,
+          "started": "2026-09-14T16:55:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:55:53Z",
+          "conclusion": "success",
+          "name": "CI / References (Crossref)",
+          "seconds": 37,
+          "started": "2026-09-14T16:55:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:55:42Z",
+          "conclusion": "success",
+          "name": "CI / Rust",
+          "seconds": 26,
+          "started": "2026-09-14T16:55:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:55:37Z",
+          "conclusion": "success",
+          "name": "CI / Validate and build",
+          "seconds": 21,
+          "started": "2026-09-14T16:55:16Z"
+        },
+        {
+          "completed": "2026-09-14T16:57:29Z",
+          "conclusion": "success",
+          "name": "Deploy",
+          "seconds": 18,
+          "started": "2026-09-14T16:57:11Z"
+        },
+        {
+          "completed": "2026-09-14T17:00:00Z",
+          "conclusion": "success",
+          "name": "Release",
+          "seconds": 11,
+          "started": "2026-09-14T16:59:49Z"
+        },
+        {
+          "completed": "2026-09-14T16:59:45Z",
+          "conclusion": "success",
+          "name": "Verify production",
+          "seconds": 133,
+          "started": "2026-09-14T16:57:32Z"
+        }
+      ],
+      "seconds": 288,
+      "sha": "f058e948d2ad3c4ecc7d7264333c3db35f6b45bb",
+      "title": "feat(studies): give every cited work a page of its own",
+      "updated": "2026-09-14T17:00:00Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34871562491"
+    },
+    {
+      "conclusion": "success",
+      "created": "2026-09-14T17:01:41Z",
+      "id": 34872217346,
+      "jobs": [
+        {
+          "completed": "2026-09-14T17:01:57Z",
+          "conclusion": "success",
+          "name": "CI / Conventional commits",
+          "seconds": 12,
+          "started": "2026-09-14T17:01:45Z"
+        },
+        {
+          "completed": "2026-09-14T17:04:32Z",
+          "conclusion": "success",
+          "name": "CI / End-to-end (subpath preview)",
+          "seconds": 167,
+          "started": "2026-09-14T17:01:45Z"
+        },
+        {
+          "completed": "2026-09-14T17:02:05Z",
+          "conclusion": "success",
+          "name": "CI / Majordomus supervision",
+          "seconds": 20,
+          "started": "2026-09-14T17:01:45Z"
+        },
+        {
+          "completed": "2026-09-14T17:02:34Z",
+          "conclusion": "success",
+          "name": "CI / Python tests",
+          "seconds": 49,
+          "started": "2026-09-14T17:01:45Z"
+        },
+        {
+          "completed": "2026-09-14T17:03:03Z",
+          "conclusion": "success",
+          "name": "CI / References (Crossref)",
+          "seconds": 79,
+          "started": "2026-09-14T17:01:44Z"
+        },
+        {
+          "completed": "2026-09-14T17:02:12Z",
+          "conclusion": "success",
+          "name": "CI / Rust",
+          "seconds": 28,
+          "started": "2026-09-14T17:01:44Z"
+        },
+        {
+          "completed": "2026-09-14T17:02:19Z",
+          "conclusion": "success",
+          "name": "CI / Validate and build",
+          "seconds": 35,
+          "started": "2026-09-14T17:01:44Z"
+        },
+        {
+          "completed": "2026-09-14T17:05:09Z",
+          "conclusion": "success",
+          "name": "Deploy",
+          "seconds": 32,
+          "started": "2026-09-14T17:04:37Z"
+        },
+        {
+          "completed": "2026-09-14T17:08:26Z",
+          "conclusion": "success",
+          "name": "Release",
+          "seconds": 15,
+          "started": "2026-09-14T17:08:11Z"
+        },
+        {
+          "completed": "2026-09-14T17:08:08Z",
+          "conclusion": "success",
+          "name": "Verify production",
+          "seconds": 170,
+          "started": "2026-09-14T17:05:18Z"
+        }
+      ],
+      "seconds": 406,
+      "sha": "ba9cb4c33461b3e437e73a17a344084a1a8a25b5",
+      "title": "feat(library): add theory, interactive models, search, case study and…",
+      "updated": "2026-09-14T17:08:27Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34872217346"
+    },
+    {
+      "conclusion": "success",
+      "created": "2026-09-14T17:17:03Z",
+      "id": 34873804680,
+      "jobs": [
+        {
+          "completed": "2026-09-14T17:17:14Z",
+          "conclusion": "success",
+          "name": "CI / Conventional commits",
+          "seconds": 7,
+          "started": "2026-09-14T17:17:07Z"
+        },
+        {
+          "completed": "2026-09-14T17:19:52Z",
+          "conclusion": "success",
+          "name": "CI / End-to-end (subpath preview)",
+          "seconds": 165,
+          "started": "2026-09-14T17:17:07Z"
+        },
+        {
+          "completed": "2026-09-14T17:17:23Z",
+          "conclusion": "success",
+          "name": "CI / Majordomus supervision",
+          "seconds": 16,
+          "started": "2026-09-14T17:17:07Z"
+        },
+        {
+          "completed": "2026-09-14T17:17:49Z",
+          "conclusion": "success",
+          "name": "CI / Python tests",
+          "seconds": 43,
+          "started": "2026-09-14T17:17:06Z"
+        },
+        {
+          "completed": "2026-09-14T17:17:57Z",
+          "conclusion": "success",
+          "name": "CI / References (Crossref)",
+          "seconds": 51,
+          "started": "2026-09-14T17:17:06Z"
+        },
+        {
+          "completed": "2026-09-14T17:17:35Z",
+          "conclusion": "success",
+          "name": "CI / Rust",
+          "seconds": 28,
+          "started": "2026-09-14T17:17:07Z"
+        },
+        {
+          "completed": "2026-09-14T17:17:44Z",
+          "conclusion": "success",
+          "name": "CI / Validate and build",
+          "seconds": 37,
+          "started": "2026-09-14T17:17:07Z"
+        },
+        {
+          "completed": "2026-09-14T17:20:33Z",
+          "conclusion": "success",
+          "name": "Deploy",
+          "seconds": 36,
+          "started": "2026-09-14T17:19:57Z"
+        },
+        {
+          "completed": "2026-09-14T17:23:37Z",
+          "conclusion": "success",
+          "name": "Release",
+          "seconds": 12,
+          "started": "2026-09-14T17:23:25Z"
+        },
+        {
+          "completed": "2026-09-14T17:23:20Z",
+          "conclusion": "success",
+          "name": "Verify production",
+          "seconds": 164,
+          "started": "2026-09-14T17:20:36Z"
+        }
+      ],
+      "seconds": 396,
+      "sha": "bcc3535be0b4a52495aa96851de5da2c6085b506",
+      "title": "feat(layout): enforce and document that nothing inside the page scrolls",
+      "updated": "2026-09-14T17:23:39Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34873804680"
+    },
+    {
+      "conclusion": "success",
+      "created": "2026-09-14T17:29:22Z",
+      "id": 34875052315,
+      "jobs": [
+        {
+          "completed": "2026-09-14T17:29:31Z",
+          "conclusion": "success",
+          "name": "CI / Conventional commits",
+          "seconds": 6,
+          "started": "2026-09-14T17:29:25Z"
+        },
+        {
+          "completed": "2026-09-14T17:32:12Z",
+          "conclusion": "success",
+          "name": "CI / End-to-end (subpath preview)",
+          "seconds": 167,
+          "started": "2026-09-14T17:29:25Z"
+        },
+        {
+          "completed": "2026-09-14T17:29:40Z",
+          "conclusion": "success",
+          "name": "CI / Majordomus supervision",
+          "seconds": 15,
+          "started": "2026-09-14T17:29:25Z"
+        },
+        {
+          "completed": "2026-09-14T17:30:10Z",
+          "conclusion": "success",
+          "name": "CI / Python tests",
+          "seconds": 45,
+          "started": "2026-09-14T17:29:25Z"
+        },
+        {
+          "completed": "2026-09-14T17:30:20Z",
+          "conclusion": "success",
+          "name": "CI / References (Crossref)",
+          "seconds": 55,
+          "started": "2026-09-14T17:29:25Z"
+        },
+        {
+          "completed": "2026-09-14T17:29:51Z",
+          "conclusion": "success",
+          "name": "CI / Rust",
+          "seconds": 26,
+          "started": "2026-09-14T17:29:25Z"
+        },
+        {
+          "completed": "2026-09-14T17:29:59Z",
+          "conclusion": "success",
+          "name": "CI / Validate and build",
+          "seconds": 34,
+          "started": "2026-09-14T17:29:25Z"
+        },
+        {
+          "completed": "2026-09-14T17:32:48Z",
+          "conclusion": "success",
+          "name": "Deploy",
+          "seconds": 32,
+          "started": "2026-09-14T17:32:16Z"
+        },
+        {
+          "completed": "2026-09-14T17:35:48Z",
+          "conclusion": "success",
+          "name": "Release",
+          "seconds": 9,
+          "started": "2026-09-14T17:35:39Z"
+        },
+        {
+          "completed": "2026-09-14T17:35:36Z",
+          "conclusion": "success",
+          "name": "Verify production",
+          "seconds": 163,
+          "started": "2026-09-14T17:32:53Z"
+        }
+      ],
+      "seconds": 387,
+      "sha": "ac80b712d2be61c18636e7a39877de80289a5568",
+      "title": "feat(terms): give every glossary term a page of its own",
+      "updated": "2026-09-14T17:35:49Z",
+      "url": "https://github.com/korczis/catharsis-as-a-service/actions/runs/34875052315"
     }
   ],
   "releases": [
@@ -2010,6 +3242,62 @@
       "sha": "2125f1eb4a3f6f0a2048d0625b28cf7e85ff2f7b",
       "tag": "v0.6.0",
       "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.6.0"
+    },
+    {
+      "published": "2026-09-14T16:04:57Z",
+      "run": 34865814996,
+      "sha": "eca8874c202444df5fd99d443fa160fbad6ccd04",
+      "tag": "v0.7.0",
+      "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.7.0"
+    },
+    {
+      "published": "2026-09-14T16:10:08Z",
+      "run": 34866375596,
+      "sha": "17684e1d62916f8f3835765e01fd56ac4225586c",
+      "tag": "v0.8.0",
+      "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.8.0"
+    },
+    {
+      "published": "2026-09-14T16:26:14Z",
+      "run": 34868057034,
+      "sha": "31d4c8737489a8110d12b703d4097fcba8032247",
+      "tag": "v0.8.1",
+      "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.8.1"
+    },
+    {
+      "published": "2026-09-14T16:34:09Z",
+      "run": 34868900239,
+      "sha": "ca5a8f957a752424304e5ab7cfe0ec679da352eb",
+      "tag": "v0.8.2",
+      "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.8.2"
+    },
+    {
+      "published": "2026-09-14T16:59:57Z",
+      "run": 34871562491,
+      "sha": "f058e948d2ad3c4ecc7d7264333c3db35f6b45bb",
+      "tag": "v0.9.0",
+      "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.9.0"
+    },
+    {
+      "published": "2026-09-14T17:08:24Z",
+      "run": 34872217346,
+      "sha": "ba9cb4c33461b3e437e73a17a344084a1a8a25b5",
+      "tag": "v0.10.0",
+      "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.10.0"
+    },
+    {
+      "published": "2026-09-14T17:23:35Z",
+      "run": 34873804680,
+      "sha": "bcc3535be0b4a52495aa96851de5da2c6085b506",
+      "tag": "v0.11.0",
+      "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.11.0"
+    },
+    {
+      "published": "2026-09-14T17:35:47Z",
+      "run": 34875052315,
+      "sha": "ac80b712d2be61c18636e7a39877de80289a5568",
+      "tag": "v0.12.0",
+      "url": "https://github.com/korczis/catharsis-as-a-service/releases/tag/v0.12.0"
     }
   ],
   "repository": "https://github.com/korczis/catharsis-as-a-service",
@@ -2160,7 +3448,7 @@
       }
     },
     {
-      "checkpoints": 1,
+      "checkpoints": 4,
       "contract": {},
       "decisions": 0,
       "duration_seconds": null,

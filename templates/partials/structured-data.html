@@ -28,6 +28,12 @@
 {%- endif -%}
 {%- if art is defined -%}
   {%- set poster = get_image_metadata(path=art.extra.poster) -%}
+  {#- The artwork entity is emitted on both the home page and the artwork's own page; its thumbnail
+      must come from the artwork's URL, not from whichever page is rendering it, or the two copies
+      of the same @id disagree. -#}
+  {%- set art_og = "og/" ~ (art.relative_path | replace(from=".md", to=".jpg")) -%}
+  {%- set art_og_meta = get_image_metadata(path=art_og, allow_missing=true) -%}
+  {%- set art_thumbnail = get_url(path=art_og) if art_og_meta else social_image -%}
   {%- set_global graph = [...graph, {
     "@type": "VisualArtwork",
     "@id": art.permalink ~ "#artwork",
@@ -35,7 +41,7 @@
     "name": art.title,
     "description": art.description,
     "image": get_url(path=art.extra.poster),
-    "thumbnailUrl": social_image,
+    "thumbnailUrl": art_thumbnail,
     "artform": "Poster",
     "artMedium": "Digital",
     "width": {"@type": "QuantitativeValue", "value": poster.width, "unitCode": "E37"},
@@ -45,6 +51,26 @@
     "creator": {"@id": site_url ~ "#author"},
     "isPartOf": {"@id": site_url ~ "#website"}
   }] -%}
+{%- endif -%}
+
+{#- The home page's main entity (the artwork) lives at its own URL, so without this node nothing in
+    the graph claims the home URL itself. Other pages get their node from the branches below. -#}
+{%- if current_url is defined and current_url == site_url -%}
+  {%- set_global home_node = {
+    "@type": "WebPage",
+    "@id": site_url ~ "#webpage",
+    "url": site_url,
+    "name": ctx.title if ctx is defined and ctx.title else config.title,
+    "description": ctx.description if ctx is defined and ctx.description else config.description,
+    "inLanguage": l,
+    "isPartOf": {"@id": site_url ~ "#website"},
+    "primaryImageOfPage": social_image,
+    "isAccessibleForFree": true
+  } -%}
+  {%- if art is defined -%}
+    {%- set_global home_node = {...home_node, "mainEntity": {"@id": art.permalink ~ "#artwork"}} -%}
+  {%- endif -%}
+  {%- set_global graph = [...graph, home_node] -%}
 {%- endif -%}
 
 {#- Library pages are Article (never MedicalWebPage: the site is educational, see
@@ -72,8 +98,7 @@
       {%- elif ref.url != "" -%}{%- set_global citations = [...citations, ref.url] -%}{%- endif -%}
     {%- endfor -%}
   {%- endif -%}
-  {%- if page.date -%}{%- set published = page.date -%}{%- else -%}{%- set published = "" -%}{%- endif -%}
-  {%- set_global graph = [...graph, {
+  {%- set_global article = {
     "@type": "Article",
     "@id": page.permalink ~ "#article",
     "url": page.permalink,
@@ -81,15 +106,19 @@
     "headline": page.title,
     "description": page.description,
     "inLanguage": l,
-    "datePublished": published,
     "author": {"@id": site_url ~ "#author"},
     "publisher": {"@id": site_url ~ "#author"},
     "isPartOf": {"@id": site_url ~ "#website"},
     "image": social_image,
-    "keywords": (page.taxonomies.tags or []) | join(sep=", "),
-    "citation": citations,
     "isAccessibleForFree": true
-  }] -%}
+  } -%}
+  {#- schema.org expects a Date in datePublished and text in keywords; an empty string is a
+      validator error, not an absent value, so optional fields are merged in only when they exist. -#}
+  {%- set article_tags = page.taxonomies.tags or [] -%}
+  {%- if page.date -%}{%- set_global article = {...article, "datePublished": page.date} -%}{%- endif -%}
+  {%- if article_tags | length > 0 -%}{%- set_global article = {...article, "keywords": article_tags | join(sep=", ")} -%}{%- endif -%}
+  {%- if citations | length > 0 -%}{%- set_global article = {...article, "citation": citations} -%}{%- endif -%}
+  {%- set_global graph = [...graph, article] -%}
   {%- if "glossary/" in page.relative_path -%}
     {%- set glossary = load_data(path="data/glossary.toml") -%}
     {%- set_global defined_terms = [] -%}

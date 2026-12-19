@@ -45,7 +45,9 @@
         {%- endfor %}
         {{ <discover.related current={page.permalink} tags={page.taxonomies.tags or []} lang={lang} sections={["research/_index.md", "theory/_index.md", "advice/_index.md"]} exclude={related_permalinks} /> }}
       </div>
-      <aside class="aside-rail space-y-10 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+      {#- A div, not an aside: a complementary landmark nested inside <main> is not top level
+          (axe landmark-complementary-is-top-level). The blocks inside keep their own names. -#}
+      <div class="aside-rail space-y-10 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
         <section class="aside-block" aria-labelledby="related-title">
           <h2 id="related-title" class="label">{{ trans(key="related", lang=lang) }}</h2>
           <ul class="mt-3 space-y-3">
@@ -57,7 +59,7 @@
         </section>
         {{ <discover.terms content={page.content ~ " " ~ page.extra.recommendation ~ " " ~ (page.extra.practice | join(sep=" "))} lang={lang} /> }}
         {{ <library.disclaimer lang={lang} /> }}
-      </aside>
+      </div>
     </div>
   </div>
 </article>

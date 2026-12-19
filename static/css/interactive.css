@@ -83,11 +83,14 @@
 .moment-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem 1rem;
+  /* At least 24px between the two sliders in a row so a fingertip cannot straddle both. */
+  gap: 0.5rem 1.5rem;
 }
 
 .moment input {
   width: 100%;
+  /* Same 24px touch target as the sliders in styles/app.css. */
+  height: 1.5rem;
   accent-color: var(--color-blood);
 }
 
@@ -343,6 +346,16 @@
 .term-chips a:hover {
   border-color: var(--color-blood);
   color: var(--color-blood);
+}
+
+/* Phones: the 10-11px chrome type sits below the 12px readability floor, and the search
+   filters are real controls, not decoration. */
+
+@media (max-width: 48rem) {
+  .model-stats dt,
+  .search-filter {
+    font-size: 0.75rem;
+  }
 }
 
 @media print {

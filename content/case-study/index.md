@@ -57,7 +57,7 @@ what = "What it does"
 why = "Why"
 example = "Recorded example"
 timeline_heading = "Timeline"
-timeline_intro = "Every recorded event, oldest first: Majordomus tasks, checkpoints, handovers, decisions and finishes, the findings derived from them, commits, pipeline runs and releases. Open an event for its detail and links. Filters are kept in the address, so a filtered view can be bookmarked."
+timeline_intro = "Every event recorded up to the snapshot above, oldest first: Majordomus tasks, checkpoints, handovers, decisions and finishes, the findings derived from them, commits, pipeline runs and releases. Open an event for its detail and links. Filters are kept in the address, so a filtered view can be bookmarked."
 filter_label = "Filter by kind"
 filter_all = "All"
 search_label = "Search"
@@ -67,6 +67,16 @@ events_label = "events"
 no_results = "No event matches these filters."
 permalink = "Link to this event"
 record_language_note = "Original record in English."
+# Link labels in the snapshot are recorded in English; the template localises the descriptive ones.
+link_commit = "commit"
+link_run = "run"
+link_green_run = "green run"
+link_failed_run = "failed run"
+link_next_green_run = "next green run"
+link_live_site = "live site"
+link_task_lifecycle = "task lifecycle"
+link_scope_rule = "scope-integrity rule"
+link_verification_rule = "verification-integrity rule"
 kind_task = "Task"
 kind_checkpoint = "Checkpoint"
 kind_handover = "Handover"
@@ -376,7 +386,7 @@ Majordomus allows one active task per checkout. The <a href="#lifecycle">lifecyc
 
 **Work, then check.** [`majordomus check`](../commands/#majordomus-check) is read-only: it reports whether the active task is consistent with the policy, its scope and the recorded state. [`majordomus watch`](../commands/#majordomus-watch) reports drift between the task, its scope, the policy and the generated instruction files. Between them they caught two scope problems before the first push (see <a href="#findings">what supervision caught</a>).
 
-**Checkpoint.** [`majordomus checkpoint`](../commands/#majordomus-checkpoint) records a short progress note, capped at 40 lines by the policy. Seven checkpoints were recorded. The agent wrote four of them; the <a href="#event-checkpoint-20260914t104327z">checkpoint at 10:43:27</a>, for example, was written right after the first push, while the pipeline was running. Two were derived from Git without any authored text and state only how many files had changed since the task started: 65 at 12:16:46 and 144 at 12:52:41. The last one belongs to the task that was still active at the end of the snapshot.
+**Checkpoint.** [`majordomus checkpoint`](../commands/#majordomus-checkpoint) records a short progress note, capped at 40 lines by the policy. Ten checkpoints were recorded. The agent wrote four of them; the <a href="#event-checkpoint-20260914t104327z">checkpoint at 10:43:27</a>, for example, was written right after the first push, while the pipeline was running. Two were derived from Git without any authored text and state only how many files had changed since the task started: 65 at 12:16:46 and 144 at 12:52:41. The last four belong to the task that was still active at the end of the snapshot and kept no note file.
 
 **Record decisions.** [`majordomus decision`](../commands/#majordomus-decision) appends a dated entry with the rationale, the rejected alternatives and the evidence. Four decisions were recorded; they are listed under decisions and ADRs below.
 
@@ -459,15 +469,15 @@ That arrangement exposes a limit. Majordomus scopes work per task and per checko
 Everything in this section is linked, and the <a href="#timeline">timeline</a> can be filtered to show only commits, pipeline runs or releases.
 
 - **Commits.** Every commit subject is a Conventional Commit. The first, the poster, is dated 09:54:05 UTC, one second before the GitHub repository was created; the site followed at 10:42:45.
-- **Pipeline runs.** The first Pages run started at 10:43:02 and finished at 10:45:45, with seven jobs that all passed. Later runs grew to ten jobs as Python tests, a Rust job and the Crossref check joined CI. Two of the first seven runs failed, and both failures are shown with what followed them.
-- **Releases.** Release v0.1.0 was published at 10:45:42, after live verification: 51 minutes 37 seconds after the first commit and 19 minutes 19 seconds after Majordomus was initialised. Releases v0.2.0 to v0.5.0 followed by 13:07:10, each cut by the Release job of a run whose production verification had passed.
+- **Pipeline runs.** The first Pages run started at 10:43:02 and finished at 10:45:45, with seven jobs that all passed. Later runs grew to ten jobs as Python tests, a Rust job and the Crossref check joined CI. Two of the sixteen runs in the snapshot failed, and both failures are shown with what followed them.
+- **Releases.** Release v0.1.0 was published at 10:45:42, after live verification: 51 minutes 37 seconds after the first commit and 19 minutes 19 seconds after Majordomus was initialised. Releases v0.2.0 to v0.12.0 followed by 17:35:47, each cut by the Release job of a run whose production verification had passed.
 - **Completed tasks.** Both completed tasks store their verification command, exit code 0 and duration in the ledger.
 
 Two loops can be measured directly. From the site commit to the published v0.1.0 took 2 minutes 57 seconds. From the start of the run that failed on references to the published v0.3.0 took 7 minutes 9 seconds. The [releases page](https://github.com/korczis/catharsis-as-a-service/releases) and the [runs of the Pages workflow](https://github.com/korczis/catharsis-as-a-service/actions/workflows/pages.yml) are the primary records, and [`gh run list`](../commands/#gh-run-list) reads the same data.
 
 ## What it cost and what it did not solve
 
-**Friction.** Three of six tasks ended as partial and were restarted because of how their scope was declared. Two of those restarts happened within the first fourteen minutes of supervision. A scope has to be written as explicit top-level paths, and in this delivery a grown brief meant closing the task and opening a new one, which matches the baseline principle of claiming paths when a task starts instead of widening the scope silently. The records themselves cost attention: seven checkpoints, four handovers and four decisions between 10:26 and 13:08 UTC, plus the task that followed. And because the finish contract refuses a completed outcome without a passing verification command, a task could not be closed as completed before the pipeline had deployed and the live site answered.
+**Friction.** Three of six tasks ended as partial and were restarted because of how their scope was declared. Two of those restarts happened within the first fourteen minutes of supervision. A scope has to be written as explicit top-level paths, and in this delivery a grown brief meant closing the task and opening a new one, which matches the baseline principle of claiming paths when a task starts instead of widening the scope silently. The records themselves cost attention: six checkpoints, four handovers and four decisions between 10:26 and 13:08 UTC, plus the four checkpoints of the task that followed. And because the finish contract refuses a completed outcome without a passing verification command, a task could not be closed as completed before the pipeline had deployed and the live site answered.
 
 **What Majordomus did not check.**
 
